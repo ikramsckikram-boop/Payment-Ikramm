@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Payment IkramOffc</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-image: url('https://wallpapercave.com/wp/wp12163010.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .payment-option {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-option:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .payment-option h2 {
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .payment-option h2 i {
+            margin-right: 10px;
+            font-size: 24px;
+        }
+
+        .payment-details {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #fff;
+        }
+
+        .qr-code {
+            width: 180px;
+            height: 180px;
+            background-color: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: all 0.5s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .dana-number {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            animation: pulse 2s infinite;
+            display: inline-block;
+        }
+
+        .copy-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ffa3a3);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(255, 107, 107, 0.6);
+        }
+
+        .copy-btn:active {
+            transform: translateY(1px);
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .success-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 10px;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .show {
+            opacity: 1;
+        }
+
+        /* Floating animation for DANA number */
+        .dana-float {
+            animation: danaFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes danaFloat {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-5px) rotate(-2deg); }
+            50% { transform: translateX(5px) rotate(2deg); }
+            75% { transform: translateX(-5px) rotate(-2deg); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .container {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .payment-option {
+                padding: 15px;
+            }
+            
+            .qr-code {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-wallet"></i> Payment IkramOffc</h1>
+        
+        <div class="payment-option">
+            <h2><i class="fas fa-qrcode"></i> QRIS All Payment</h2>
+            <div class="payment-details">
+                <img src="https://files.catbox.moe/wnenwa.jpg" alt="QRIS All Payment" class="qr-code floating">
+                <p style="text-align: center; margin-bottom: 10px; color: #fff;">Scan QR code above to pay</p>
+                <button class="copy-btn" onclick="copyToClipboard('QRIS')">Copy Payment Link</button>
+            </div>
+        </div>
+        
+        <div class="payment-option">
+            <h2><i class="fas fa-mobile-alt"></i> DANA Payment</h2>
+            <div class="payment-details">
+                <div class="dana-number dana-float">
+                    <i class="fas fa-phone-alt"></i> 088744307719
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('DANA')">Copy Number</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="success-message" id="successMessage">
+        Copied to clipboard!
+    </div>
+
+    <script>
+        // Create floating confetti
+        function createConfetti() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+            const container = document.querySelector('.container');
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = -10 + 'px';
+                confetti.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = Math.random() * 10 + 5 + 'px';
+                container.appendChild(confetti);
+                
+                animateConfetti(confetti);
+            }
+        }
+        
+        function animateConfetti(element) {
+            let position = -10;
+            let opacity = 1;
+            let rotation = Math.random() * 360;
+            let rotationSpeed = Math.random() * 10 - 5;
+            
+            const fall = () => {
+                position += 5;
+                rotation += rotationSpeed;
+                opacity -= 0.02;
+                
+                element.style.top = position + 'px';
+                element.style.transform = 'rotate(' + rotation + 'deg)';
+                element.style.opacity = opacity;
+                
+                if (position < window.innerHeight && opacity > 0) {
+                    requestAnimationFrame(fall);
+                } else {
+                    element.remove();
+                }
+            };
+            
+            element.style.opacity = 1;
+            setTimeout(() => {
+                requestAnimationFrame(fall);
+            }, Math.random() * 1000);
+        }
+        
+        function copyToClipboard(type) {
+            let textToCopy = '';
+            
+            if (type === 'DANA') {
+                textToCopy = '088744307719';
+            } else if (type === 'QRIS') {
+                textToCopy = 'https://files.catbox.moe/wnenwa.jpg';
+            }
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                showSuccessMessage();
+                createConfetti();
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+        
+        function showSuccessMessage() {
+            const message = document.getElementById('successMessage');
+            message.classList.add('show');
+            
+            setTimeout(() => {
+                message.classList.remove('show');
+            }, 2000);
+        }
+        
+        // Additional animation for QR code
+        const qrCode = document.querySelector('.qr-code');
+        setInterval(() => {
+            qrCode.style.transform = `translateY(${Math.sin(Date.now() / 500) * 10}px) rotate(${Math.sin(Date.now() / 700) * 5}deg)`;
+        }, 16);
+    </script>
+</body>
+</html>
